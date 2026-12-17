@@ -1,0 +1,117 @@
+-- Each blank-line-delimited block is also a standalone console command.
+-- The score, medal, and reward are finalized by the game's Wonder objective.
+
+function CrucibleFarm_Map()
+    return ({
+    ["Lost Desert"]=Rogue_Lost_Desert_SetupOutlaws,
+    ["Thunder & Trumpets"]=Tughlaq_SpawnPickups,
+    ["Contested Coastline"]=Rogue_Coastline_SetupOutlaws,
+    ["Forest Lords"]=Rogue_Forest_SetupOutlaws,
+    ["Daimyo Dynamics"]=Daimyo_InitUniquePOIs,
+    ["Watch Your Steppe"]=Steppe_SpawnSites,
+    ["Scottish Isthmus"]=Isthmus_SpawnPickups,
+    ["Sea Raiders"]=Rogue_Sea_Raiders_SetupOutlaws
+    })[mission_name]
+end
+
+function CrucibleFarm_IsSoloCustom()
+    return Misc_IsDevMode() and Game_HasMatchTypeFlag(MTF_ROGUE_CUSTOM)
+        and not IS_MPMATCH and not IS_COOP and #(ROGUE_HUMAN_PLAYERS or {}) == 1
+        and type(CrucibleFarm_Map()) == "function" and OBJ_PROTECT_WONDER
+end
+
+function CrucibleFarm_FirstBoon()
+    return is_rogue_unpaused and states and states.game and states.game.second == 0
+        and Rogue_Conq_Score == 0 and eg_player_wonder
+        and EGroup_CountSpawned(eg_player_wonder) == 1
+end
+
+function CrucibleFarm_NextSide()
+    local run = CrucibleFarmRun
+    for _, objective in ipairs(started_objectives or {}) do
+        if not run.attempted[objective] and objective ~= OBJ_DESTROY_BUILDINGS
+            and objective ~= OBJ_ENEMY_TREBUCHETS and objective ~= OBJ_CaptureFortresses
+            and Objective_IsStarted(objective)
+            and not Objective_IsComplete(objective) then
+            run.attempted[objective] = true
+            Objective_Complete(objective)
+            return
+        end
+    end
+end
+
+function CrucibleFarm_Stop()
+    local run = CrucibleFarmRun
+    if not run then return end
+    Rule_Remove(CrucibleFarm_Tick)
+    Game_SetSimRate(run.baseRate)
+    Rogue_Score_PerTick = run.baseScoreRate
+    EGroup_SetInvulnerable(eg_player_wonder, run.wasInvulnerable, -1)
+    CrucibleFarmRun = nil
+    print("CF_STOP " .. run.token)
+end
+
+function CrucibleFarm_Finish()
+    local run = CrucibleFarmRun
+    Rule_Remove(CrucibleFarm_Tick)
+    Game_SetSimRate(run.baseRate)
+    EGroup_SetInvulnerable(eg_player_wonder, run.wasInvulnerable, -1)
+    print("CF_FINISH " .. run.token .. " " .. math.floor(Rogue_Conq_Score)
+        .. " " .. (sideObjectivesCompleted or 0))
+    CrucibleFarmRun = nil
+    Objective_Complete(OBJ_PROTECT_WONDER, false, false)
+end
+
+function CrucibleFarm_TryBoost(run)
+    if run.medal == SOBJ_DIAMOND_I and not run.boosted and Rogue_Conq_Score >= 6800
+        and Rogue_Conq_Score < 9000 and Objective_IsComplete(SOBJ_GOLD_I) then
+        run.boosted = true
+        Rogue_Score_PerTick = 2 * run.baseScoreRate
+        print("CF_BOOST " .. run.token)
+    end
+end
+
+function CrucibleFarm_Tick()
+    local run = CrucibleFarmRun
+    if states.game.second >= run.deadline or Rogue_Conq_Score >= 19500 then
+        CrucibleFarm_Stop()
+        return
+    end
+    if (sideObjectivesCompleted or 0) < 2 then CrucibleFarm_NextSide() end
+    if Rogue_Conq_Score >= run.medal.KPI and Objective_IsComplete(run.medal) then
+        CrucibleFarm_Finish()
+        return
+    end
+    CrucibleFarm_TryBoost(run)
+end
+
+function CrucibleFarm_Medal(name)
+    if name == "bronze" and SOBJ_BRONZE_I and SOBJ_BRONZE_I.KPI == 2400 then return SOBJ_BRONZE_I end
+    if name == "gold" and SOBJ_GOLD_I and SOBJ_GOLD_I.KPI == 6800 then return SOBJ_GOLD_I end
+    if name == "diamond" and Game_GetSPDifficulty() == 7 and SOBJ_DIAMOND_I
+        and SOBJ_DIAMOND_I.KPI == 19200 then return SOBJ_DIAMOND_I end
+end
+
+function CrucibleFarm_Arm(m, id, rate)
+    CrucibleFarmRun = {medal=m, token=id, attempted={},
+        baseRate=Game_GetSimRate(), baseScoreRate=Rogue_Score_PerTick,
+        wasInvulnerable=Entity_IsInvulnerable(EGroup_GetEntityAt(eg_player_wonder, 1)),
+        deadline=states.game.second + 1200}
+    EGroup_SetInvulnerable(eg_player_wonder, true, -1)
+    Rule_AddInterval(CrucibleFarm_Tick, 1)
+    Game_SetSimRate(rate)
+    print("CF_ARM " .. id .. " " .. m.KPI)
+end
+
+function CrucibleFarm_Start(name, token, rate)
+    if CrucibleFarmRun or not CrucibleFarm_IsSoloCustom() or not CrucibleFarm_FirstBoon() then
+        print("CF_REJECT " .. token .. " mode or first Boon")
+        return
+    end
+    local medal = CrucibleFarm_Medal(name)
+    if not medal then
+        print("CF_REJECT " .. token .. " medal or difficulty")
+        return
+    end
+    CrucibleFarm_Arm(medal, token, rate)
+end

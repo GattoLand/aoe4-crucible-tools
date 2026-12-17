@@ -1,0 +1,30 @@
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+
+# Local game data and outputs
+/backups/
+/snapshots/
+/logs/
+/reports/
+/dist/
+/build/
+rogue_mode
+*.rlc
+*.log
+*.jsonl
+*.zip
+remotecache.vdf
+configuration_system.lua
