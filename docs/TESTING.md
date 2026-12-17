@@ -2,6 +2,19 @@
 
 [Start Here](../README.md) · [Runner commands](RUNNER.md)
 
+## Account XP verification
+
+On 14–17 December 2026, we compared solo Custom wins with the XP reported by the game and the subsequent account profile updates. The profile level rose as account XP accumulated. Perk Points and civilisation Talent progress appear separately in The Crucible.
+
+| Medal | Wins with matching profile updates | Account XP per win |
+|---|---:|---:|
+| Gold I | 1,033 | 225 |
+| Bronze I | 2 | 215 |
+
+We counted each run once, even when the live and archived logs contained the same session. We matched the runner’s finish marker and the game’s win event to the match result and the change in the profile’s XP total. We excluded one additional Gold I win because its profile update was missing. Two Bronze wins are too few to predict a typical payout.
+
+The Gold I sample includes all 32 wins in the eight-map comparison and a later 200-win batch on Daimyo Dynamics. That batch earned **45,000 account XP** in 20,412.8 seconds, including 199 replays. Its measured rate was **7,936 XP per hour**. The [benchmark table](../README.md#gold-i-benchmarks) estimates hourly rates using shorter samples. Rewards and timings may vary by game version and settings.
+
 ## Gold I on eight maps
 
 The [latest comparison](../README.md#gold-i-benchmarks) ran on 16 December 2026 with runner 2026-12-16.2, Age of Empires IV 17.1.12465.0, a Ryzen 7 9800X3D and a GeForce RTX 5070 Ti. The monitor was 3840 × 2160. The **game window was 1920 × 1080**. All batches used solo Custom, Absurd, Jeanne d’Arc, 22 scoring mutators, the same active mutators and rate 256.
@@ -23,7 +36,7 @@ The mean match time here includes all four wins. The README pairs each of the fi
 
 Daimyo led under both timing methods. Contested Coastline and Thunder & Trumpets traded places when measured between results screens. Their difference of 0.33 seconds per cycle is too small to draw a firm conclusion from three cycles. Each map ran in one batch, so changes in background workload could affect the order.
 
-The last debrief on every map showed **284 Perk Points**. Survival awarded 59, the medal 80, side objectives 20 and difficulty 125. The daily bonus was zero. The hourly estimates divide 3,600 by the unrounded mean cycle time and multiply by 284. The final debrief on each map was checked individually. Other wins were verified from the game log.
+The last debrief on every map showed **284 Perk Points**. Survival awarded 59, the medal 80, side objectives 20 and difficulty 125. The daily bonus was zero. We checked Perk Points on each map’s final debrief and verified account XP on every win. To estimate hourly rates, we divided 3,600 by the unrounded mean cycle time in seconds, then multiplied by 284 for Perk Points or 225 for account XP.
 
 ### Longer Daimyo sessions
 

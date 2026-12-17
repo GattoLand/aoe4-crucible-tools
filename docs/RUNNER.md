@@ -4,7 +4,7 @@
 
 Run one command at a time in PowerShell in the extracted project folder. The menu asks for confirmation. A command with `--runs` starts play after validation.
 
-> **Use at your own risk.** The [Steam Subscriber Agreement §4C–D](https://store.steampowered.com/subscriber_agreement/#4) prohibits automated reward earning. Account restrictions are possible. The [AoE4 EULA](https://store.steampowered.com/eula/1466860_eula_0) also covers fair play and game tampering.
+> **Use at your own risk.** [Steam prohibits automated progression](https://store.steampowered.com/subscriber_agreement/#4). Only use the runner if you accept the risk of an account ban. [AoE IV EULA](https://store.steampowered.com/eula/1466860_eula_0)
 
 ## Check first
 
@@ -26,7 +26,7 @@ python crucible_farm.py run --background --medal gold --probe-scar
 
 ## Start a batch
 
-This requests one Gold I win. The runner checks the game process, match type, map and Boon. The last match ends at the results screen.
+This requests one Gold I win. The runner checks the game process, match type, map and Boon. The last match ends at the results screen. The same matches can earn Perk Points, advance the civilisation’s Talent Track and [level up your profile through account XP](TESTING.md#account-xp-verification).
 
 ```powershell
 python crucible_farm.py run --background --medal gold --runs 1

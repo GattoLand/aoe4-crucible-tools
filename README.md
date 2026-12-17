@@ -1,85 +1,34 @@
 # AoE IV Crucible Tools
 
-**Windows · Steam · Python 3.10+ · v0.1.0-beta.1 · [MIT License](LICENSE)**
+Farm **account XP** to level up your Age of Empires IV profile while earning **Perk Points** and advancing your civilisation’s **Talent Track**. The tool uses the game’s [dev mode](docs/RUNNER.md#what-changes-in-the-match) to run solo Custom matches in The Crucible and replay your chosen map.
 
-Check your setup, back up local saves or run **solo Custom** matches in The Crucible. Choose a medal and a win count. The optional runner uses the SCAR console to [speed up matches and protect the Wonder](docs/RUNNER.md#what-changes-in-the-match), then replays the same map while you use other apps.
-
-[Get started](#get-started) · [First match](#first-match) · [All 8 maps](#gold-i-benchmarks) · [Stop or continue](#stop-or-continue) · [Troubleshooting](#troubleshooting) · [Save tools](docs/SAVE_TOOLS.md)
+**[Download the Windows beta](https://github.com/GattoLand/aoe4-crucible-tools/releases/download/v0.1.0-beta.1/aoe4-crucible-tools-v0.1.0-beta.1-windows.zip)** · [Release notes](https://github.com/GattoLand/aoe4-crucible-tools/releases/tag/v0.1.0-beta.1) · Steam · Python 3.10+ · [MIT License](LICENSE)
 
 > [!WARNING]
-> **Use at your own risk.** The runner changes saved progression. [Steam’s automation rules (§4C–D)](https://store.steampowered.com/subscriber_agreement/#4) prohibit earning rewards or progress without genuine player input. Account restrictions are possible.
->
-> The [AoE4 EULA](https://store.steampowered.com/eula/1466860_eula_0) also covers fair play and game tampering. Playing solo does not exempt you from Steam’s automation rules.
+> **Use at your own risk.** [Steam prohibits automated progression](https://store.steampowered.com/subscriber_agreement/#4). Only use the runner if you accept the risk of an account ban. [AoE IV EULA](https://store.steampowered.com/eula/1466860_eula_0)
 
-You can use the screen check and save tools independently. The runner does not make a backup by default or edit your Perk Point balance directly.
-
-## Gold I benchmarks
-
-**Daimyo Dynamics was fastest on the test PC.** It took 96.14 seconds per full cycle, 6.71 seconds less than Forest Lords. Sea Raiders had the quickest replay, but its matches took longer.
-
-On 16 December 2026, the runner completed four consecutive wins on each of eight maps in Background mode. The game log confirmed **32 wins**. All **24 replays** worked on the first attempt.
-
-| Map | Match | Replay | Full cycle | Est. wins/h | Est. Perk Points/h |
-|---|---:|---:|---:|---:|---:|
-| **Daimyo Dynamics** | 70.74 s | 25.40 s | **96.14 s** | 37.45 | 10,634 |
-| Forest Lords | 76.29 s | 26.56 s | **102.85 s** | 35.00 | 9,940 |
-| Contested Coastline | 80.87 s | 27.49 s | **108.35 s** | 33.22 | 9,436 |
-| Thunder & Trumpets | 81.09 s | 27.59 s | **108.68 s** | 33.12 | 9,407 |
-| Sea Raiders | 86.95 s | 24.87 s | **111.83 s** | 32.19 | 9,143 |
-| Watch Your Steppe | 86.51 s | 27.96 s | **114.47 s** | 31.45 | 8,931 |
-| Lost Desert | 90.29 s | 26.78 s | **117.07 s** | 30.75 | 8,733 |
-| Invasion on the Isthmus | 96.27 s | 48.25 s | **144.52 s** | 24.91 | 7,074 |
-
-**How to read the table.** A cycle starts at the first Boon and ends at the next match’s first Boon. Each row averages three complete cycles, including SCAR setup, the debrief and loading. The fourth win has no replay. The initial lobby load is excluded.
-
-**Test setup.** Solo Custom, Absurd difficulty, Jeanne d’Arc, 22 scoring mutators, rate 256 and a 1920 × 1080 game window. Hourly estimates assume uninterrupted play and **284 Perk Points per win**, the payout shown on each map’s final debrief with no daily bonus.
-
-**Longer sessions.** Four later Daimyo batches with different civilisations averaged **102.82 seconds per cycle** across 135 wins and 131 replays. That works out to about **35 wins per hour**. Hardware, graphics settings and other apps can affect your results. [Test details and earlier comparisons](docs/TESTING.md#gold-i-on-eight-maps)
+[Get started](#get-started) · [First match](#first-match) · [Stop or continue](#stop-or-continue) · [Troubleshooting](#troubleshooting) · [Account XP](#account-xp) · [All 8 maps](#gold-i-benchmarks)
 
 ## Get started
 
-1. Extract the entire ZIP to a folder you can write to. Keep the files and subfolders together.
-2. Install [Python for Windows](https://www.python.org/downloads/windows/) if needed. The tools use the Python standard library. No extra packages are required.
-3. Double-click **Start Here.cmd**. If Windows hides file extensions, look for **Start Here** with the type **Windows Command Script**.
-4. To try the tools with the game closed, choose **5**. It creates two sample files, verifies their backups, restores them and removes the temporary files. Look for **Working-copy recovery passed**.
+1. Extract the **entire ZIP** to a folder you can write to. Keep the files and subfolders together.
+2. Install [Python 3.10 or newer for Windows](https://www.python.org/downloads/windows/) if needed. No extra packages or separate Lua installation are required.
+3. Double-click **Start Here.cmd**. If Windows hides file extensions, look for **Start Here** with the type **Windows Command Script**. You can also run `python start_here.py` in PowerShell from the extracted folder.
 
-If you prefer PowerShell, open it in the extracted folder and run `python start_here.py`.
-
-| Menu | What it does |
-|---|---|
-| **1** | Start at the first Boon. Review your settings before you play. |
-| **2** | Continue from a win the runner recorded in this game session. |
-| **3** | Check the game window and match log without sending game input. |
-| **4** | Find local Crucible saves. Keep the displayed paths private. |
-| **5** | Try backup and restore with sample data. |
-| **0** | Exit. |
-
-At the main menu, press **Enter** for **1 · Start at the first Boon**, or type **0** and press **Enter** to exit. Under **Play**, choose the mode, medal and win count. Check the settings in the **Review** box, then press **Enter** to start or **Q** to go back. **Live progress** groups updates by match. The **Session log** includes the button positions.
+To try the tools with the game closed, choose **5**. It backs up and restores temporary sample files. You can also use the [save tools](docs/SAVE_TOOLS.md) independently. The runner changes saved progression. [Automatic backups](docs/RUNNER.md#start-a-batch) are off by default.
 
 ## First match
 
-You need the game and access to The Crucible. The runner supports **solo Custom** only. Set up the first match yourself.
+You’ll need access to The Crucible. Set up the first **solo Custom** match yourself. The runner handles replays.
 
-1. Close the game. In Steam, right-click **Age of Empires IV → Properties → General**. Add `-dev` to **Launch Options** and launch the game from Steam. [About the developer console](https://support.ageofempires.com/hc/en-us/articles/4467678364052-Script-Debugging)
-2. Use a 16:9 window of at least 1280 × 720. For background mode, turn off **Lock Mouse to Window** and keep the game unminimized.
-3. Open **The Crucible → Custom → Choose Your Battle**. Choose a civilisation and map. **Daimyo Dynamics** is a good starting point. Gold works on lower difficulties. Diamond requires Absurd.
-4. Start the match. **Stop at the first Boon panel.** Leave **Choose Later** (稍後選擇) untouched and the SCAR console closed.
-5. Alt+Tab to **Start Here**. For an optional screen check, choose **3**, accept **Background** and **Gold**, then press Enter to check. Look for **97 samples**, the position of **Choose Later**, and confirmation of your map and the first Boon.
-6. To play, choose **1**. The menu defaults to **Background**, **Gold I** and **one win**. Check the preview, then press **Enter** to start. Leave the Boon and console controls to the runner.
+1. **Enable the console.** Close the game. In Steam, open **Age of Empires IV → Properties → General**. Add `-dev` to **Launch Options**, then launch the game. [Developer console guide](https://support.ageofempires.com/hc/en-us/articles/4467678364052-Script-Debugging)
+2. **Set up the window.** Use a 16:9 window of at least 1280 × 720. For Background mode, turn off **Lock Mouse to Window** and keep the game unminimized.
+3. **Choose a map.** Open **The Crucible → Custom → Choose Your Battle**. Pick your civilisation and map. Try **Daimyo Dynamics** for a first run. Gold works on lower difficulties. Diamond requires Absurd.
+4. **Stop at the first Boon.** Start the match and leave **Choose Later** (稍後選擇) untouched. Keep the SCAR console closed.
+5. **Alt+Tab to Start Here.** Press **Enter** for option **1** to set up your run. If you want to check the game screen first, choose **3**, then return to the main menu.
+6. **Review your first run.** Accept the defaults of **Background**, **Gold I** and **one win**. Press **Enter** in the Review box to start or **Q** to go back. Leave the game controls alone until the results screen appears.
 
-Check your Perk Points on the results screen. The trigger score in the session log measures match progress. The game calculates the payout and saves it.
-
-## Which mode should I use?
-
-| Mode | What to do |
-|---|---|
-| **1 · Background** | Watch AoE IV or work in another app. Setup and replay continue either way. |
-| **2 · Foreground** | Bring the game forward within 60 seconds. Keep it visible and leave the mouse and keyboard idle. |
-| **3 · Switch away** | Keep the game in front during setup and each replay. Switch away once the match clock starts. |
-
-In **Background**, the runner sends input directly to the game window. You can leave AoE IV in front. The runner briefly rechecks the game after Alt+Tab. Leave the game controls alone and keep the desktop awake and unlocked. To pause automated input while watching, add `--pause-when-viewing` to a `--background` command.
-
-Each run heading shows your map. If **Play Again** leaves the same victory screen open, the runner can retry once after 30 seconds of active waiting. It checks the win and both result buttons again before clicking. A new load cancels the retry.
+Check Perk Points on the results screen and account XP on your player profile. You earn both from the same match. There’s no separate XP switch.
 
 ## Stop or continue
 
@@ -87,6 +36,27 @@ Each run heading shows your map. If **Play Again** leaves the same victory scree
 - **Still on a victory screen?** Leave **Play Again** visible. Choose **2** in the main menu, use the same medal and enter only the wins left. For example, if 2 out of 5 finished, request 3 more.
 - **Already left the victory screen?** Start a new solo Custom match. Choose **1** at its first Boon.
 - Before returning to normal multiplayer, remove only `-dev` from your launch options and restart the game.
+
+## Play modes
+
+| Mode | What to do |
+|---|---|
+| **1 · Background** | Watch AoE IV or work in another app. Setup and replay continue either way. |
+| **2 · Foreground** | Bring the game forward within 60 seconds. Keep it visible and leave the mouse and keyboard idle. |
+| **3 · Switch away** | Keep the game in front during setup and each replay. Switch away once the match clock starts. |
+
+Keep the desktop awake and unlocked. Background mode briefly rechecks the game after Alt+Tab. To pause automated input while watching, use `--background --pause-when-viewing`. See the [command reference](docs/RUNNER.md) for replay checks, backup options and console recovery.
+
+## Menu reference
+
+| Key | Action |
+|---|---|
+| **1** or **Enter** | Set up a batch at the first Boon. You can review it before starting. |
+| **2** | Continue from a recorded victory in the same game session. |
+| **3** | Check the game screen without sending input. |
+| **4** | Find local Crucible saves. Keep the displayed paths private. |
+| **5** | Try backup and restore with sample files. |
+| **0** | Exit. |
 
 ## Troubleshooting
 
@@ -104,6 +74,35 @@ Each run heading shows your map. If **Play Again** leaves the same victory scree
 | Pointer confined | Check **Lock Mouse to Window**. If it is off, check for overlays or another app restricting the pointer. |
 | Stopped with the console open | Read the last log message and check for an active rule before retrying. [Recovery steps](docs/RUNNER.md#stop-a-match-rule) |
 | Stopped at Play | After the runner has stopped, click **Play** once. Choose **1** at the first Boon for the remaining wins. |
+
+## Account XP
+
+Each of the **1,033 Gold I wins** we verified against profile updates earned **225 account XP**. In one 200-win batch on Daimyo Dynamics, the profile gained **45,000 XP** in about 5 hours 40 minutes, or **7,936 XP per hour**.
+
+Account XP raises your AoE IV profile level. Perk Points pay for Crucible upgrades and contribute to your current civilisation’s Talent Track. The trigger score in the runner log measures progress toward a medal. The game calculates the rewards. [How we verified XP](docs/TESTING.md#account-xp-verification)
+
+## Gold I benchmarks
+
+**Daimyo Dynamics was fastest on the test PC** at 96.14 seconds per full cycle. Forest Lords followed at 102.85 seconds. Sea Raiders had the shortest replay time, but its matches took longer.
+
+On 16 December 2026, we recorded four consecutive wins on each map in Background mode. All **32 wins** awarded 225 account XP each. The last results screen on every map showed **284 Perk Points** with no daily bonus. All **24 replays** worked on the first attempt.
+
+| Map | Match | Replay | Full cycle | Wins/h | Perk Points/h | Account XP/h |
+|---|---:|---:|---:|---:|---:|---:|
+| **Daimyo Dynamics** | 70.74 s | 25.40 s | **96.14 s** | 37.45 | 10,634 | 8,425 |
+| Forest Lords | 76.29 s | 26.56 s | **102.85 s** | 35.00 | 9,940 | 7,875 |
+| Contested Coastline | 80.87 s | 27.49 s | **108.35 s** | 33.22 | 9,436 | 7,476 |
+| Thunder & Trumpets | 81.09 s | 27.59 s | **108.68 s** | 33.12 | 9,407 | 7,453 |
+| Sea Raiders | 86.95 s | 24.87 s | **111.83 s** | 32.19 | 9,143 | 7,243 |
+| Watch Your Steppe | 86.51 s | 27.96 s | **114.47 s** | 31.45 | 8,931 | 7,076 |
+| Lost Desert | 90.29 s | 26.78 s | **117.07 s** | 30.75 | 8,733 | 6,919 |
+| Invasion on the Isthmus | 96.27 s | 48.25 s | **144.52 s** | 24.91 | 7,074 | 5,605 |
+
+**Reading the table.** Hourly figures are estimates for uninterrupted play. Each row averages three complete cycles from one first Boon to the next, including SCAR setup, the results screen and loading. The fourth win has no replay. The initial lobby load is excluded.
+
+**Test setup.** Solo Custom, Absurd difficulty, Jeanne d’Arc, 22 scoring mutators, rate 256 and a 1920 × 1080 game window. Hardware, graphics settings and other apps affect your times.
+
+**Longer sessions.** Four later Daimyo batches with different civilisations averaged **102.82 seconds per cycle** across 135 wins and 131 replays, about **35 wins per hour**. [Test details and earlier comparisons](docs/TESTING.md#gold-i-on-eight-maps)
 
 ## More information
 
