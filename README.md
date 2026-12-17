@@ -7,7 +7,7 @@ Farm **account XP** to level up your Age of Empires IV profile while earning **P
 > [!WARNING]
 > **Use at your own risk.** [Steam prohibits automated progression](https://store.steampowered.com/subscriber_agreement/#4). Only use the runner if you accept the risk of an account ban. [AoE IV EULA](https://store.steampowered.com/eula/1466860_eula_0)
 
-[Get started](#get-started) · [First match](#first-match) · [Stop or continue](#stop-or-continue) · [Troubleshooting](#troubleshooting) · [Account XP](#account-xp) · [All 8 maps](#gold-i-benchmarks)
+[Get started](#get-started) · [First match](#first-match) · [Mutators](#mutators-and-perk-points) · [Stop or continue](#stop-or-continue) · [Troubleshooting](#troubleshooting) · [Game speed](#game-speed) · [All 8 maps](#gold-i-benchmarks)
 
 ## Get started
 
@@ -23,12 +23,21 @@ You’ll need access to The Crucible. Set up the first **solo Custom** match you
 
 1. **Enable the console.** Close the game. In Steam, open **Age of Empires IV → Properties → General**. Add `-dev` to **Launch Options**, then launch the game. [Developer console guide](https://support.ageofempires.com/hc/en-us/articles/4467678364052-Script-Debugging)
 2. **Set up the window.** Use a 16:9 window of at least 1280 × 720. For Background mode, turn off **Lock Mouse to Window** and keep the game unminimized.
-3. **Choose a map.** Open **The Crucible → Custom → Choose Your Battle**. Pick your civilisation and map. Try **Daimyo Dynamics** for a first run. Gold works on lower difficulties. Diamond requires Absurd.
-4. **Stop at the first Boon.** Start the match and leave **Choose Later** (稍後選擇) untouched. Keep the SCAR console closed.
-5. **Alt+Tab to Start Here.** Press **Enter** for option **1** to set up your run. If you want to check the game screen first, choose **3**, then return to the main menu.
-6. **Review your first run.** Accept the defaults of **Background**, **Gold I** and **one win**. Press **Enter** in the Review box to start or **Q** to go back. Leave the game controls alone until the results screen appears.
+3. **Choose solo Custom.** Open **The Crucible → Custom → Choose Your Battle**. Pick the civilisation you want to level up. All eight maps work. Try **Daimyo Dynamics** first.
+4. **Set the difficulty.** Choose **Absurd** if you’ve unlocked it. Otherwise, start with the highest difficulty available to you. Diamond I requires Absurd.
+5. **Turn on mutators.** Under **Mutators**, choose **Customize → Select All → Close**. Close saves the selection. For the same score with fewer restrictions, see [which three to skip](#mutators-and-perk-points).
+6. **Press Play and stop at the first Boon.** Leave **Choose Later** (稍後選擇) untouched and the SCAR console closed. The runner opens the console for you.
+7. **Alt+Tab to Start Here.** Press **Enter** for option **1**. Choose **Background**, **Gold I** and **one win** for your first test. Review the settings, then press **Enter** to start or **Q** to go back. Leave the game controls alone until the results screen appears.
 
-Check Perk Points on the results screen and account XP on your player profile. You earn both from the same match. There’s no separate XP switch.
+Check Perk Points on the results screen and [account XP](#account-xp) on your player profile. You earn both from the same match. There’s no separate XP switch.
+
+## Mutators and Perk Points
+
+**Mutators help you reach Gold sooner.** On the version we tested, 22 of the 25 mutators each added 5% of the base medal score. With all 22, you earn medal score **2.1× as fast** at the same difficulty. **Anarchy**, **Desolation** and **Looks Like Rain** still change the match, but add no medal score. You can untick them after **Select All**, then click **Close**.
+
+**Difficulty affects how many Perk Points you earn.** On Absurd, our Gold I results showed **284 Perk Points** with no daily bonus. We got 59 for survival, 80 for Gold I, 20 for two side objectives and 125 for difficulty. [Settings and menu labels](docs/RUNNER.md#custom-match-settings) · [How scoring works](docs/TESTING.md#mutator-scoring)
+
+> I maxed out my remaining perks within two days, before I’d even finished testing the tool. I was using my existing profile. Your starting perks and play time will affect how long it takes.
 
 ## Stop or continue
 
@@ -81,6 +90,18 @@ Each of the **1,033 Gold I wins** we verified against profile updates earned **2
 
 Account XP raises your AoE IV profile level. Perk Points pay for Crucible upgrades and contribute to your current civilisation’s Talent Track. The trigger score in the runner log measures progress toward a medal. The game calculates the rewards. [How we verified XP](docs/TESTING.md#account-xp-verification)
 
+## Game speed
+
+The runner asks the game to run at **32×** normal speed. On our PC, **420 seconds in the game took 37 to 60 seconds in real life**. We timed the same seven minutes on each map. Your PC, graphics settings and other apps can affect the result.
+
+| Map | Time on the game clock | Real time on our PC | Measured speed |
+|---|---:|---:|---:|
+| Daimyo Dynamics | 420 s | **37 s** | 11.4× |
+| Forest Lords | 420 s | **42 s** | 9.9× |
+| Invasion on the Isthmus | 420 s | **60 s** | 7.0× |
+
+These times cover the battle only. For a better idea of how long a batch takes, use the **Full cycle** column below. On Daimyo Dynamics, setup, the battle, results and loading the next match took about **96 seconds** in total. [Game speed on all eight maps](docs/TESTING.md#game-clock-vs-real-time)
+
 ## Gold I benchmarks
 
 **Daimyo Dynamics was fastest on the test PC** at 96.14 seconds per full cycle. Forest Lords followed at 102.85 seconds. Sea Raiders had the shortest replay time, but its matches took longer.
@@ -100,7 +121,7 @@ On 16 December 2026, we recorded four consecutive wins on each map in Background
 
 **Reading the table.** Hourly figures are estimates for uninterrupted play. Each row averages three complete cycles from one first Boon to the next, including SCAR setup, the results screen and loading. The fourth win has no replay. The initial lobby load is excluded.
 
-**Test setup.** Solo Custom, Absurd difficulty, Jeanne d’Arc, 22 scoring mutators, rate 256 and a 1920 × 1080 game window. Hardware, graphics settings and other apps affect your times.
+**Test setup.** Solo Custom, Absurd difficulty, Jeanne d’Arc, 22 scoring mutators, the default speed setting and a 1920 × 1080 game window. Hardware, graphics settings and other apps affect your times.
 
 **Longer sessions.** Four later Daimyo batches with different civilisations averaged **102.82 seconds per cycle** across 135 wins and 131 replays, about **35 wins per hour**. [Test details and earlier comparisons](docs/TESTING.md#gold-i-on-eight-maps)
 

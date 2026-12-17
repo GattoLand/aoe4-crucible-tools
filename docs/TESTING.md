@@ -15,6 +15,31 @@ We counted each run once, even when the live and archived logs contained the sam
 
 The Gold I sample includes all 32 wins in the eight-map comparison and a later 200-win batch on Daimyo Dynamics. That batch earned **45,000 account XP** in 20,412.8 seconds, including 199 replays. Its measured rate was **7,936 XP per hour**. The [benchmark table](../README.md#gold-i-benchmarks) estimates hourly rates using shorter samples. Rewards and timings may vary by game version and settings.
 
+## Mutator scoring
+
+Age of Empires IV **17.1.12465.0** listed 25 mutators in the Custom menu. We checked the list in `tuning_presentation.xml` against the game’s counting rules in `rogue_mutators.scar` and the score calculation in `rogue_conqueror.scar`. All 32 benchmark matches logged **22** mutators toward scoring.
+
+Each counted mutator adds 5% of the base medal score at a given game time and difficulty. The bonuses add together. With all 22, the multiplier is `1 + 22 × 0.05 = 2.10`. Anarchy and Desolation apply their effects without increasing the count. Looks Like Rain also has no scoring increment. See the [official Custom mode overview](https://www.ageofempires.com/news/the-crucible-reforged-in-aoe-iv/) and an [independent player test](https://forums.ageofempires.com/t/i-tested-all-25-crucible-custom-mode-mutators-individually-and-stacked-here-are-the-exact-score-multipliers-3-mutators-give-0/291649). Future updates could change which mutators count.
+
+Gold I requires 6,800 medal score. The game calculates Perk Points separately. The reward table in `default_reward.xml` gives Absurd a 1.79× difficulty multiplier. The [Gold I results](#gold-i-on-eight-maps) show how the game awarded 284 Perk Points with two side objectives and no daily bonus.
+
+## Game clock vs real time
+
+In solo Custom the game reported a normal simulation rate of 8. The runner requests 256 by default, or 32 times that rate. We measured the time between the **00:10** and **07:10** game-clock entries in the logs. This gives 420 seconds of gameplay per match, excluding the console, results screen and replays.
+
+| Map | Game time | Mean real time | Measured speed |
+|---|---:|---:|---:|
+| Daimyo Dynamics | 420 s | 36.90 s | 11.38× |
+| Forest Lords | 420 s | 42.31 s | 9.93× |
+| Contested Coastline | 420 s | 46.65 s | 9.00× |
+| Thunder & Trumpets | 420 s | 46.12 s | 9.11× |
+| Sea Raiders | 420 s | 52.08 s | 8.06× |
+| Watch Your Steppe | 420 s | 51.52 s | 8.15× |
+| Lost Desert | 420 s | 54.95 s | 7.64× |
+| Invasion on the Isthmus | 420 s | 60.42 s | 6.95× |
+
+For each map, we divided 420 seconds by the unrounded mean real time across four matches. Over all 32 matches the same interval averaged 48.87 seconds, or 8.59× normal speed. The [full cycle timings](../README.md#gold-i-benchmarks) include the time outside the battle.
+
 ## Gold I on eight maps
 
 The [latest comparison](../README.md#gold-i-benchmarks) ran on 16 December 2026 with runner 2026-12-16.2, Age of Empires IV 17.1.12465.0, a Ryzen 7 9800X3D and a GeForce RTX 5070 Ti. The monitor was 3840 × 2160. The **game window was 1920 × 1080**. All batches used solo Custom, Absurd, Jeanne d’Arc, 22 scoring mutators, the same active mutators and rate 256.

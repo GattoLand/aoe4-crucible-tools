@@ -6,6 +6,26 @@ Run one command at a time in PowerShell in the extracted project folder. The men
 
 > **Use at your own risk.** [Steam prohibits automated progression](https://store.steampowered.com/subscriber_agreement/#4). Only use the runner if you accept the risk of an account ban. [AoE IV EULA](https://store.steampowered.com/eula/1466860_eula_0)
 
+## Custom match settings
+
+In The Crucible, choose **Custom** and play solo. Pick your civilisation, map and difficulty. The [first match guide](../README.md#first-match) uses Gold I. To match the benchmark settings, choose **Absurd** and open **Mutators → Customize** before pressing **Play**.
+
+1. Click **Select All** to include all 22 mutators that add to your medal score.
+2. Optionally untick **Anarchy**, **Desolation** and **Looks Like Rain**. They add no score on the tested build. You can also leave all 25 selected.
+3. Click **Close** to save. The runner uses your lobby settings for each replay. To change them, return to the lobby and set up a new match.
+
+| English | Traditional Chinese | Simplified Chinese |
+|---|---|---|
+| Mutators → Customize | 突變因子 → 自訂 | 异变因子 → 自定义 |
+| Select All → Close | 全部選擇 → 關閉 | 选择全部 → 关闭 |
+| Absurd | 荒謬 | 炼狱 |
+| Daimyo Dynamics | 大名變革 | 大名风云 |
+| Anarchy | 失序 | 秩序失衡 |
+| Desolation | 荒蕪 | 穷山恶水 |
+| Looks Like Rain | 快下雨了 | 天降甘霖 |
+
+If Gold I takes too long on a lower difficulty, try Bronze I first. The runner stops the match rule after 20 minutes on the game clock if the medal has not been reached. [Scoring details](TESTING.md#mutator-scoring)
+
 ## Check first
 
 Use a solo Custom match in a 16:9 window with `-dev`. Leave the first Boon visible, SCAR closed and the game unminimized. This checks the window and log without sending input.
@@ -40,7 +60,7 @@ python crucible_farm.py run --background --medal gold --runs 1
 | Neither switch | Uses foreground desktop input throughout. Return to the game within 60 seconds. |
 | `--medal bronze`, `gold` or `diamond` | The menu defaults to Gold. The command line defaults to Diamond, which needs Absurd difficulty. |
 | `--runs N` | Requests a positive number of wins. The default is 1. |
-| `--rate 64`, `128` or `256` | Sets the simulation rate. The default is 256. A lower value can reduce the load. |
+| `--rate 64`, `128` or `256` | Requests 8×, 16× or 32× game speed. The default is 256 (32×). Actual speed depends on the map and your PC. [Measured times](TESTING.md#game-clock-vs-real-time) |
 | `--log PATH` | Select the current game's SCAR log if automatic detection fails. |
 | `--backup` | Make one verified save backup before starting the batch. Off by default. |
 | `--backup-dir PATH` | Enable the backup and choose its parent directory. |
