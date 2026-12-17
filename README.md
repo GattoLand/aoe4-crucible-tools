@@ -26,7 +26,7 @@ You’ll need access to The Crucible. Set up the first **solo Custom** match you
 3. **Choose solo Custom.** Open **The Crucible → Custom → Choose Your Battle**. Pick the civilisation you want to level up. All eight maps work. Try **Daimyo Dynamics** first.
 4. **Set the difficulty.** Choose **Absurd** if you’ve unlocked it. Otherwise, start with the highest difficulty available to you. Diamond I requires Absurd.
 5. **Turn on mutators.** Under **Mutators**, choose **Customize → Select All → Close**. Close saves the selection. For the same score with fewer restrictions, see [which three to skip](#mutators-and-perk-points).
-6. **Press Play and stop at the first Boon.** Leave **Choose Later** (稍後選擇) untouched and the SCAR console closed. The runner opens the console for you.
+6. **Press Play and stop at the first Boon.** Leave **Choose Later** untouched and the SCAR console closed. The runner opens the console for you.
 7. **Alt+Tab to Start Here.** Press **Enter** for option **1**. Choose **Background**, **Gold I** and **one win** for your first test. Review the settings, then press **Enter** to start or **Q** to go back. Leave the game controls alone until the results screen appears.
 
 Check Perk Points on the results screen and [account XP](#account-xp) on your player profile. You earn both from the same match. There’s no separate XP switch.
@@ -35,7 +35,7 @@ Check Perk Points on the results screen and [account XP](#account-xp) on your pl
 
 **Mutators help you reach Gold sooner.** On the version we tested, 22 of the 25 mutators each added 5% of the base medal score. With all 22, you earn medal score **2.1× as fast** at the same difficulty. **Anarchy**, **Desolation** and **Looks Like Rain** still change the match, but add no medal score. You can untick them after **Select All**, then click **Close**.
 
-**Difficulty affects how many Perk Points you earn.** On Absurd, our Gold I results showed **284 Perk Points** with no daily bonus. We got 59 for survival, 80 for Gold I, 20 for two side objectives and 125 for difficulty. [Settings and menu labels](docs/RUNNER.md#custom-match-settings) · [How scoring works](docs/TESTING.md#mutator-scoring)
+**Difficulty affects how many Perk Points you earn.** On Absurd, our Gold I results showed **284 Perk Points** with no daily bonus. We got 59 for survival, 80 for Gold I, 20 for two side objectives and 125 for difficulty. [Custom match settings](docs/RUNNER.md#custom-match-settings) · [How scoring works](docs/TESTING.md#mutator-scoring)
 
 > I maxed out my remaining perks within two days, before I’d even finished testing the tool. I was using my existing profile. Your starting perks and play time will affect how long it takes.
 

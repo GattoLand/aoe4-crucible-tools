@@ -14,16 +14,6 @@ In The Crucible, choose **Custom** and play solo. Pick your civilisation, map an
 2. Optionally untick **Anarchy**, **Desolation** and **Looks Like Rain**. They add no score on the tested build. You can also leave all 25 selected.
 3. Click **Close** to save. The runner uses your lobby settings for each replay. To change them, return to the lobby and set up a new match.
 
-| English | Traditional Chinese | Simplified Chinese |
-|---|---|---|
-| Mutators → Customize | 突變因子 → 自訂 | 异变因子 → 自定义 |
-| Select All → Close | 全部選擇 → 關閉 | 选择全部 → 关闭 |
-| Absurd | 荒謬 | 炼狱 |
-| Daimyo Dynamics | 大名變革 | 大名风云 |
-| Anarchy | 失序 | 秩序失衡 |
-| Desolation | 荒蕪 | 穷山恶水 |
-| Looks Like Rain | 快下雨了 | 天降甘霖 |
-
 If Gold I takes too long on a lower difficulty, try Bronze I first. The runner stops the match rule after 20 minutes on the game clock if the medal has not been reached. [Scoring details](TESTING.md#mutator-scoring)
 
 ## Check first

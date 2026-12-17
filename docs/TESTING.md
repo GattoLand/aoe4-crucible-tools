@@ -79,7 +79,7 @@ Across the 131 completed cycles, the median was 100.70 s. One loading screen req
 
 ## Earlier 1440p comparison
 
-The live results below came from one Windows PC running the Steam edition. The original eight-map comparison used Age of Empires IV 17.1.12465.0, Steam build 27160563, a 2560 × 1440 window and solo Custom on Absurd. Only Lost Desert also had a documented 3840 × 2160 pair. Other builds, interface languages, window layouts and PC loads may produce different behavior.
+The live results below came from one Windows PC running the Steam edition. The original eight-map comparison used Age of Empires IV 17.1.12465.0, Steam build 27160563, a 2560 × 1440 window and solo Custom on Absurd. Only Lost Desert also had a documented 3840 × 2160 pair. Other builds, window layouts and PC loads may produce different behavior.
 
 **Earlier background mode.** A command-line batch on Daimyo Dynamics finished 20 Gold I wins in 33 minutes 51 seconds. All 19 replays needed one Play click. The game log showed 20 separate victories. Bringing the game forward during SCAR setup paused input for about four seconds. After switching away, setup resumed. This behavior remains available with `--background --pause-when-viewing`.
 
@@ -120,7 +120,7 @@ The updated runner completed a simulated 150-win batch with the initial replay i
 
 ## First Boon with two buttons
 
-On 15 December 2026, a background test on Daimyo Dynamics used a 2560 × 1440 window with the Traditional Chinese interface. The original click landed in the gap between **Choose Later** and **Reroll**. The updated runner cleared the interrupted setup and clicked the left button. One Gold I win took 66.2 seconds from setup to the results screen and earned 284 points, including two side objectives and no daily bonus. The screen check confirmed that the batch could continue from this win.
+On 15 December 2026, a background test on Daimyo Dynamics used a 2560 × 1440 window. The original click landed in the gap between **Choose Later** and **Reroll**. The updated runner cleared the interrupted setup and clicked the left button. One Gold I win took 66.2 seconds from setup to the results screen and earned 284 points, including two side objectives and no daily bonus. The screen check confirmed that the batch could continue from this win.
 
 An earlier attempt stopped while checking whether SCAR had closed. The console detection change for dark terrain was tested offline using measurements from the successful run and simulated changes to the chest glow. The simulated 20-win test alternates between centered and paired buttons.
 
